@@ -10,6 +10,22 @@ export default function Login() {
       const provider = new GoogleAuthProvider();
 
       const result = await signInWithPopup(auth, provider);
+      
+      await fetch("/api/user", {
+
+  method: "POST",
+
+  headers: {
+    "Content-Type": "application/json",
+  },
+
+  body: JSON.stringify({
+    name: result.user.displayName,
+    email: result.user.email,
+    image: result.user.photoURL,
+  }),
+
+});
 
       console.log(result.user);
 
